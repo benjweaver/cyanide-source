@@ -22,6 +22,8 @@ This isn't an APT repository. Sileo and Zebra use
 1. Copy the script into `public/tweaks/`, exactly as it is in its own project.
 2. Add its entry to `tweaks.json`, or raise its `version` there. Never change an
    `id`: Cyanide uninstalls a tweak whose `id` disappears from its source.
+   `source` and `screenshots` are optional and only appear on the page; pictures
+   go in `public/screenshots/`.
 3. `npm run build`, then check `dist/source.json`.
 4. Commit and push to main. Cloudflare Workers Builds runs `npm run build`,
    then `npx wrangler deploy`; other branches get a preview build.
