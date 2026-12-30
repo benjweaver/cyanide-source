@@ -12,5 +12,6 @@
     "not_found_handling": "none",
   },
   "routes": [{ "pattern": "cyanide.benjweaver.dev", "custom_domain": true }],
+  "preview_urls": true,
   "previews": {},
 }
