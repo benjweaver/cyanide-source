@@ -1,0 +1,13 @@
+# Cyanide fetches the source and its scripts fresh on every refresh, so they
+# stay cached at the edge for no longer than a minute. It accepts only these
+# content types.
+/source.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=60
+/tweaks/*
+  Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=60
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

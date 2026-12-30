@@ -1,0 +1,15 @@
+// Cloudflare Workers config: a static-assets Worker with no script of its own.
+// `npm run build` writes dist/, and `npx wrangler deploy` uploads it and serves
+// it at cyanide.benjweaver.dev. Headers live in public/_headers.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "benjweaver-cyanide",
+  "compatibility_date": "2026-09-25",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none",
+  },
+  "routes": [{ "pattern": "cyanide.benjweaver.dev", "custom_domain": true }],
+  "previews": {},
+}
