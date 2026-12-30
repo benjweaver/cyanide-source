@@ -23,7 +23,8 @@ This isn't an APT repository. Sileo and Zebra use
 2. Add its entry to `tweaks.json`, or raise its `version` there. Never change an
    `id`: Cyanide uninstalls a tweak whose `id` disappears from its source.
 3. `npm run build`, then check `dist/source.json`.
-4. Commit, push, and deploy.
+4. Commit and push to main. Cloudflare Workers Builds runs `npm run build`,
+   then `npx wrangler deploy`; other branches get a preview build.
 
 `npm run build` needs Node 24 or later. It copies `public/` to `dist/`, writes
 `source.json` and the landing page from `tweaks.json`, and fails on an entry
