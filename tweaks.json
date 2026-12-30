@@ -10,6 +10,18 @@
     "compatibilityNote": "Checked on an iPhone 14 Pro Max with iOS 27.0.1. iPad is untested.",
     "unsupportedMessage": "Mavericks Dock for Cyanide has only been checked on iOS 27.",
     "script": "mavericks-dock.js",
-    "source": "https://github.com/benjweaver/mavericks-dock/tree/main/Cyanide"
+    "source": "https://github.com/benjweaver/mavericks-dock/tree/main/Cyanide",
+    "screenshots": [
+      {
+        "file": "screenshots/mavericks-dock-mavericks.webp",
+        "caption": "Mavericks style",
+        "alt": "Four Dock icons standing on a pale glass shelf that reflects them"
+      },
+      {
+        "file": "screenshots/mavericks-dock-classic.webp",
+        "caption": "iOS 6 style",
+        "alt": "The same icons on a dark glass shelf with a bright front edge"
+      }
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 // Builds the Cyanide source into dist/: copies public/, and writes source.json
 // (what Cyanide reads) and the landing page from tweaks.json. It needs only
 // Node 24 or later. The build fails on an entry Cyanide would skip.
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { base, landingPage, name } from './page.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -22,6 +22,7 @@ for (const tweak of tweaks) {
   const script = await readFile(new URL(`public/tweaks/${tweak.script}`, root))
   if (script.length === 0 || script.length > maxScriptBytes)
     throw new Error(`${tweak.script} is empty or over Cyanide's ${maxScriptBytes} byte limit`)
+  for (const { file } of tweak.screenshots ?? []) await access(new URL(`public/${file}`, root))
 }
 if (ids.size === 0) throw new Error('tweaks.json lists no tweaks')
 
@@ -32,7 +33,7 @@ await cp(new URL('public/', root), dist, { recursive: true })
 const source = {
   repoName: name,
   author: 'Ben Weaver',
-  tweaks: tweaks.map(({ script, source: _, ...tweak }) => ({
+  tweaks: tweaks.map(({ script, source: _source, screenshots: _screenshots, ...tweak }) => ({
     ...tweak,
     scriptURL: `${base}/tweaks/${script}`,
   })),

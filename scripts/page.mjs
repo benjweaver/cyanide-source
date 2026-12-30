@@ -65,6 +65,14 @@ h2 { margin: 2.5rem 0 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--
 .tweak p { margin: 0.35rem 0 0; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.25rem 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
 .links a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0 1.25rem; }
+button, .button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; background: var(--surface); color: var(--accent); border: 1px solid var(--border); border-radius: 12px; font: 600 1rem/1.2 var(--font); text-decoration: none; cursor: pointer; }
+button { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+button[hidden] { display: none; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+figure { margin: 1rem 0 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--border); }
+figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.875rem; }
 footer { margin-top: 3rem; padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
 footer a { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) { .top a { transition: color 150ms ease, border-color 150ms ease; } }
@@ -78,6 +86,12 @@ export function landingPage(tweaks) {
 <h3>${escape(tweak.name)} <span class="version">${escape(tweak.version)}</span></h3>
 <p>${escape(tweak.description)}</p>
 <p>${tweak.minIOS ? `Needs iOS ${escape(tweak.minIOS)} or later. ` : ''}${escape(tweak.compatibilityNote ?? '')}</p>
+${(tweak.screenshots ?? [])
+  .map(
+    (shot) =>
+      `<figure><img src="/${escape(shot.file)}" alt="${escape(shot.alt)}" width="1170" height="330"><figcaption>${escape(shot.caption)}</figcaption></figure>`,
+  )
+  .join('\n')}
 ${tweak.source ? `<ul class="links"><li><a href="${escape(tweak.source)}">${github}Source on GitHub</a></li></ul>` : ''}
 </article>`,
     )
@@ -110,8 +124,12 @@ ${tweak.source ? `<ul class="links"><li><a href="${escape(tweak.source)}">${gith
 </div>
 </div>
 <main>
-<p>In Cyanide, open Sources and add this address:</p>
+<p>Copy this address, then add it in Cyanide under Sources:</p>
 <code class="address">${base}/source.json</code>
+<div class="buttons">
+<button type="button" id="copy" hidden>Copy address</button>
+<a class="button" href="cyanide://">Open Cyanide</a>
+</div>
 <p>For Sileo and Zebra, use <a href="https://apt.benjweaver.dev">apt.benjweaver.dev</a> instead.</p>
 <h2>Tweaks</h2>
 ${cards}
@@ -119,6 +137,7 @@ ${cards}
 <footer>
 <p>Hosted by <a href="${site}">Ben Weaver</a>. This source's own code is at <a href="https://github.com/benjweaver/cyanide-source">benjweaver/cyanide-source</a>.</p>
 </footer>
+<script src="/copy.js" type="module"></script>
 </body>
 </html>
 `
